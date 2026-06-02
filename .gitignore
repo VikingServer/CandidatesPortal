@@ -1,0 +1,42 @@
+# Зависимости
+node_modules/
+client/node_modules/
+Server/node_modules/
+
+# Результаты сборки
+dist/
+build/
+bin/
+obj/
+Debug/
+Release/
+
+# Файлы VS
+.vs/
+.vscode/
+*.user
+*.suo
+*.userprefs
+
+# Логи
+*.log
+npm-debug.log*
+
+# Системные файлы
+.DS_Store
+Thumbs.db
+
+# База данных (не коммитим!)
+*.mdf
+*.ldf
+*.db
+*.sqlite
+
+# Настройки с паролями
+appsettings.Development.json
+appsettings.Production.json
+*.local.json
+
+# Temp
+temp/
+tmp/

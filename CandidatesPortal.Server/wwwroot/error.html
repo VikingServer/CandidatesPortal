@@ -1,0 +1,232 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Система оценки кандидатов</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .error-container {
+            text-align: center;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .error-card {
+            background: white;
+            border-radius: 32px;
+            padding: 48px 40px;
+            max-width: 500px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .icon svg {
+            width: 48px;
+            height: 48px;
+            color: white;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #064e3b;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .error-code {
+            display: inline-block;
+            background: #f3f4f6;
+            color: #059669;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .message {
+            color: #6b7280;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            color: white;
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 20px rgba(5, 150, 105, 0.3);
+            }
+
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #064e3b;
+        }
+
+            .btn-secondary:hover {
+                background: #e5e7eb;
+                transform: translateY(-2px);
+            }
+
+        .footer {
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid #e5e7eb;
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        .details {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 24px;
+            text-align: left;
+            font-size: 12px;
+            color: #6b7280;
+            display: none;
+        }
+
+            .details.show {
+                display: block;
+            }
+
+        .toggle-details {
+            background: none;
+            border: none;
+            color: #059669;
+            font-size: 12px;
+            cursor: pointer;
+            margin-top: 16px;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <div class="error-card">
+            <div class="icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+
+            <div class="error-code">
+                ⚠️ Ошибка загрузки
+            </div>
+
+            <h1>Система временно недоступна</h1>
+
+            <div class="message">
+                <p>Что-то пошло не так. Это могло произойти по одной из следующих причин:</p>
+                <ul style="text-align: left; margin-top: 16px; padding-left: 20px;">
+                    <li>проблемы с интернет‑соединением</li>
+                    <li>временные неполадки на сервере</li>
+                    <li>высокая нагрузка на сервис</li>
+                </ul>
+            </div>
+
+            <div class="actions">
+                <button class="btn-primary" onclick="location.reload()">
+                    🔄 Перезагрузить
+                </button>
+                <button class="btn-secondary" onclick="window.location.href = '/'">
+                    🏠 На главную
+                </button>
+            </div>
+
+            <div class="details" id="details">
+                <strong>Техническая информация:</strong><br />
+                <span id="error-details"></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function checkAPI() {
+            try {
+                const response = await fetch('/api/candidates');
+                if (response.ok) {
+                    console.log('API доступен');
+                } else {
+                    console.warn('API вернул статус:', response.status);
+                }
+            } catch (error) {
+                console.error('API недоступен:', error);
+            }
+        }
+
+        setTimeout(checkAPI, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+@CandidatesPortal.Server_HostAddress = http://localhost:5186
+
+GET {{CandidatesPortal.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
